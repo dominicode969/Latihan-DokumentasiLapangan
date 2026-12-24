@@ -9,9 +9,11 @@ import '../services/kamera_service.dart';
 class DokumentasiProvider extends ChangeNotifier {
   DokumentasiProvider({KameraService? kameraService})
     : _kameraService = kameraService ?? KameraService();
+
   final KameraService _kameraService;
   final List<FotoDokumentasi> _daftarFoto = [];
   bool _sedangMemuat = false;
+
   List<FotoDokumentasi> get daftarFoto => List.unmodifiable(_daftarFoto);
   bool get sedangMemuat => _sedangMemuat;
   bool get kosong => _daftarFoto.isEmpty;
@@ -42,9 +44,22 @@ class DokumentasiProvider extends ChangeNotifier {
     }
   }
 
+  /// Latihan 4: menambahkan foto yang sudah jadi, misalnya hasil
+  /// CameraController pada layar pratinjau kamera.
+  void tambahFoto(FotoDokumentasi foto) {
+    _daftarFoto.insert(0, foto);
+    notifyListeners();
+  }
+
   /// Menghapus foto dengan [id] tertentu dari galeri.
   void hapusFoto(String id) {
     _daftarFoto.removeWhere((foto) => foto.id == id);
+    notifyListeners();
+  }
+
+  /// Latihan 2: menghapus banyak foto sekaligus.
+  void hapusBanyak(Set<String> idFoto) {
+    _daftarFoto.removeWhere((foto) => idFoto.contains(foto.id));
     notifyListeners();
   }
 
